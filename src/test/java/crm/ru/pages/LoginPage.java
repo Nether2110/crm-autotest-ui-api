@@ -1,6 +1,7 @@
 package crm.ru.pages;
 
 import com.codeborne.selenide.Condition;
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Selenide.$;
@@ -23,6 +24,13 @@ public class LoginPage extends BasePage {
     public LoginPage setPasswordInput(String passwordValue) {
         passwordInput.setValue(passwordValue);
         return this;
+    }
+
+    public MainPage logIn(String login, String password) {
+        return Selenide.open("", LoginPage.class)
+                .setUsernameInput(login)
+                .setPasswordInput(password)
+                .clickLoginButton();
     }
 
     public MainPage clickLoginButton() {

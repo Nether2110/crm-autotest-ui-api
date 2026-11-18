@@ -32,7 +32,7 @@ public class MainPage extends BasePage {
         return new LoginPage();
     }
 
-    public ContactPage contactLink() {
+    public ContactPage clickContactLink() {
         contactLink.click();
         return new ContactPage();
     }

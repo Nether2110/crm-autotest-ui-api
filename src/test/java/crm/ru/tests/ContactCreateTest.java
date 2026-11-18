@@ -1,6 +1,6 @@
 package crm.ru.tests;
 
-import com.codeborne.selenide.Selenide;
+import configs.ConfigsProvider;
 import crm.ru.pages.LoginPage;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
@@ -15,16 +15,14 @@ public class ContactCreateTest extends BaseTest {
     @Test
 
     public void ContactCreate() {
-        String actualText = Selenide.open("", LoginPage.class)
-                .setUsernameInput("admin")
-                .setPasswordInput("admin")
-                .clickLoginButton()
-                .contactLink()
+        String actualText = new LoginPage()
+                .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminLogin())
+                .clickContactLink()
                 .clickCreateContactButton()
-                .setLastNameInput("qwert")
+                .setLastNameInput("qwerty")
                 .clickSaveButton()
                 .getContactName();
 
-        Assertions.assertEquals("qwert", actualText, "User Name не равен ожидаемому");
+        Assertions.assertEquals("qwerty", actualText, "User Name не равен ожидаемому");
     }
 }
