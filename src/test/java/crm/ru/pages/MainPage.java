@@ -2,6 +2,7 @@ package crm.ru.pages;
 
 import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$x;
@@ -17,21 +18,25 @@ public class MainPage extends BasePage {
         $("a.notifications-button").should(Condition.visible.because("Главная страница не открылась"));
     }
 
+    @Step("Нажать '3 точки'")
     public MainPage clickOpenHeaderDropDown() {
         openHeaderDropDown.click();
         return this;
     }
 
+    @Step("Нажать кнопку 'UserView'")
     public ViewUserPage clickUserView() {
         userViewButton.should(Condition.and("Поле доступно", Condition.visible, Condition.enabled)).click();
         return new ViewUserPage();
     }
 
+    @Step("Нажать на кнопку 'LogOut")
     public LoginPage clickLogOutButton() {
         logOutButton.should(Condition.visible).click();
         return new LoginPage();
     }
 
+    @Step("Выбрать в боковом меню раздел 'Contacts'")
     public ContactPage clickContactLink() {
         contactLink.click();
         return new ContactPage();
