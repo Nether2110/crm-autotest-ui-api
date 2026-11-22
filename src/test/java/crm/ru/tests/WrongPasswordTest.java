@@ -14,6 +14,7 @@ public class WrongPasswordTest extends BaseTest {
                 .setPasswordInput("admin1")
                 .clickLoginButtonWithWrongCred()
                 .getErrorTextFromWrongCredNotification();
+
         Assertions.assertTrue(actualText.contains("Wrong"));
     }
 }

@@ -14,5 +14,3 @@ public class ViewUserPage extends BasePage {
         return getText(userName);
     }
 }
-
-
