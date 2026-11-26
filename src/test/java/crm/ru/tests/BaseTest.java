@@ -1,24 +1,25 @@
 package crm.ru.tests;
 
-import com.codeborne.selenide.logevents.SelenideLogger;
+import com.codeborne.selenide.WebDriverRunner;
 import configs.driver.DriverConfiguration;
-import io.qameta.allure.selenide.AllureSelenide;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.extension.ExtendWith;
+import utils.allure.AllureListener;
 
+@ExtendWith({AllureListener.class})
 public abstract class BaseTest {
 
     @BeforeAll
     public static void setup() {
         DriverConfiguration.setup();
-        SelenideLogger.addListener("AllureSelenide", new AllureSelenide().screenshots(true)
-                .savePageSource(true)
-                .includeSelenideSteps(true));
     }
 
 
     @AfterAll
     public static void close() {
-        DriverConfiguration.close();
+        if (WebDriverRunner.hasWebDriverStarted()) {
+            DriverConfiguration.close();
+        }
     }
 }

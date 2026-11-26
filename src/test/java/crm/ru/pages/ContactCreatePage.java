@@ -10,7 +10,7 @@ public class ContactCreatePage extends BasePage {
     private final SelenideElement lastNameInput = $("input[data-name='lastName']");
     private final SelenideElement saveButton = $("button[data-action='save']");
 
-    @Step("Заполнить поле lastName")
+    @Step("Заполнить поле lastName -  [{0}]")
     public ContactCreatePage setLastNameInput(String lastNameValue) {
         lastNameInput.setValue(lastNameValue);
         return this;

@@ -1,4 +1,4 @@
-package configs.driver;
+package configs;
 
 import org.aeonbits.owner.Config;
 

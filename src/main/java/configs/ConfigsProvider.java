@@ -1,6 +1,5 @@
 package configs;
 
-import configs.driver.AccountConfig;
 import org.aeonbits.owner.ConfigFactory;
 
 public class ConfigsProvider {

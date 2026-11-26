@@ -28,7 +28,7 @@ public class LoginPage extends BasePage {
         return this;
     }
 
-    @Step("Авторизоваться пользователем с логином - {0}")
+    @Step("Авторизоваться пользователем с логином - [{0}]")
     public MainPage logIn(String login, String password) {
         return Selenide.open("", LoginPage.class)
                 .setUsernameInput(login)
@@ -58,7 +58,7 @@ public class LoginPage extends BasePage {
         return getText(emptyUsernameNotification);
     }
 
-    @Step("Кнопка 'login должна появиться'")
+    @Step("Кнопка 'login' отображается на странице")
     public boolean isLoginButtonVisible() {
         return loginButton.shouldBe(Condition.visible).isDisplayed();
     }
