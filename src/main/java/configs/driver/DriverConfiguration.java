@@ -1,6 +1,7 @@
 package configs.driver;
 
 import com.codeborne.selenide.Configuration;
+import com.codeborne.selenide.FileDownloadMode;
 import com.codeborne.selenide.Selenide;
 import configs.ConfigsProvider;
 
@@ -13,6 +14,7 @@ public class DriverConfiguration {
         Configuration.browserSize = ConfigsProvider.TEST_CONFIG.browserSize();
         Configuration.browser = ConfigsProvider.TEST_CONFIG.browser();
         Configuration.headless = ConfigsProvider.TEST_CONFIG.headless();
+        Configuration.fileDownload = FileDownloadMode.FOLDER;
     }
 
     public static void close() {

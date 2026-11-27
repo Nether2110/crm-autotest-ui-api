@@ -15,12 +15,12 @@ public class ContactCreateTest extends BaseTest {
     @Description("Создание контакта")
     public void ContactCreate() {
         new LoginPage()
-                .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminLogin())
+                .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminPassword())
                 .clickContactLink()
                 .clickCreateContactButton()
                 .setLastNameInput(lastName)
                 .clickSaveButton()
-                .checkLastName(lastName + "123");
+                .checkLastName(lastName);
 
     }
 }
