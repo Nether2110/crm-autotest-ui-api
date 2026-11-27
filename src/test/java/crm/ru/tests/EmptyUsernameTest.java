@@ -2,19 +2,19 @@ package crm.ru.tests;
 
 import com.codeborne.selenide.Selenide;
 import crm.ru.pages.LoginPage;
-import org.junit.jupiter.api.Assertions;
+import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
 
 public class EmptyUsernameTest extends BaseTest {
 
     @Test
+    @Description("Попытка авторизации с пустым полем логина")
     public void testEmptyUsername() {
-        String actualText = Selenide.open("", LoginPage.class)
+        Selenide.open("", LoginPage.class)
                 .setPasswordInput("admin")
                 .clickLoginButtonWithWrongCred()
-                .getErrorTextFromUsernameEmptyNotification();
+                .checkUsernameEmptyNotification();
 
-        Assertions.assertTrue(actualText.contains("Username can not be empty"));
     }
 }
 

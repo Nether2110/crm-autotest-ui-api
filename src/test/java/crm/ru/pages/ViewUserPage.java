@@ -2,6 +2,7 @@ package crm.ru.pages;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import org.junit.jupiter.api.Assertions;
 
 import static com.codeborne.selenide.Selenide.$x;
 
@@ -12,5 +13,11 @@ public class ViewUserPage extends BasePage {
     @Step("Получить текст из поля userName")
     public String getUserName() {
         return getText(userName);
+    }
+
+    @Step("Сравнить поля userName")
+    public void checkUserName() {
+        String actualName = getUserName();
+        Assertions.assertEquals("admin", actualName, "User Name не равен ожидаемому");
     }
 }

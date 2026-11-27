@@ -1,9 +1,9 @@
 package crm.ru.pages;
 
-import com.codeborne.selenide.Condition;
 import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;
+import org.junit.jupiter.api.Assertions;
 
 import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$x;
@@ -48,9 +48,16 @@ public class LoginPage extends BasePage {
         return this;
     }
 
-    @Step("Получить текст из нотификейшена 'Wrong username/password '")
+    @Step("Получить текст нотификейшена 'Wrong username/password'")
     public String getErrorTextFromWrongCredNotification() {
         return getText(wrongCredNotification);
+    }
+
+    @Step("Проверить текст нотификейшена 'Wrong username/password'")
+    public void checkWrongCredNotification() {
+        String actualText = getText(wrongCredNotification);
+
+        Assertions.assertTrue(actualText.contains("Wrong"));
     }
 
     @Step("Ошибка о пустом поле логина")
@@ -59,7 +66,15 @@ public class LoginPage extends BasePage {
     }
 
     @Step("Кнопка 'login' отображается на странице")
-    public boolean isLoginButtonVisible() {
-        return loginButton.shouldBe(Condition.visible).isDisplayed();
+    public void isLoginButtonVisible() {
+        Assertions.assertTrue(loginButton.isDisplayed(),
+                "Пользователь должен быть перенаправлен на страницу авторизации"
+        );
+    }
+
+    @Step("Проверка текста ошибки")
+    public void checkUsernameEmptyNotification() {
+        String actualText = getErrorTextFromUsernameEmptyNotification();
+        Assertions.assertTrue(actualText.contains("Username can not be empty"));
     }
 }
