@@ -19,14 +19,24 @@ public class DownloadTest extends BaseTest {
     @Description("Скачивание pdf.файла")
     public void test() throws IOException {
         new LoginPage()
-                .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminLogin());
-        $("a.nav-link[href='#Account']").shouldBe(visible).click();
-        $("a.link[href*='Account/view']").shouldBe(visible).click();
-        $("button.dropdown-toggle.dropdown-item-list-button").shouldBe(visible).click();
-        $("[data-name='printPdf']").shouldBe(visible).click();
+                .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminLogin())
+                .clickAccountButton()
+                .clickAccountNameButton()
+                .clickDropDownMenu()
+                .clickPrintButton()
+
+
+        ;
+
+
+
         File file = $("a.link[title='Account']").shouldBe(visible).download();
         PDF pdf = new PDF(file);
         String text = pdf.text;
+
+
         Assertions.assertTrue(text.contains("TestName"));
+
+        int i = 0;
     }
 }
