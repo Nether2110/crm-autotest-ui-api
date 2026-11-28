@@ -14,7 +14,6 @@ public class EmptyUsernameTest extends BaseTest {
                 .setPasswordInput("admin")
                 .clickLoginButtonWithWrongCred()
                 .checkUsernameEmptyNotification();
-
     }
 }
 

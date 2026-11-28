@@ -10,7 +10,6 @@ public class ContactSettingPage extends BasePage {
 
     private final SelenideElement contactName = $("div.field[data-name='name']");
 
-
     @Step("Имя созданного контакта равно - [{0}]")
     public void checkLastName(String expectedLastname) {
         Assertions.assertEquals(expectedLastname, getText(contactName), "User Name не равен ожидаемому");

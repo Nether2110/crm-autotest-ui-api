@@ -21,6 +21,5 @@ public class ContactCreateTest extends BaseTest {
                 .setLastNameInput(lastName)
                 .clickSaveButton()
                 .checkLastName(lastName);
-
     }
 }

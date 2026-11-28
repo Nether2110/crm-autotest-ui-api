@@ -48,16 +48,11 @@ public class LoginPage extends BasePage {
         return this;
     }
 
-    @Step("Получить текст нотификейшена 'Wrong username/password'")
-    public String getErrorTextFromWrongCredNotification() {
-        return getText(wrongCredNotification);
-    }
-
     @Step("Проверить текст нотификейшена 'Wrong username/password'")
-    public void checkWrongCredNotification() {
+    public LoginPage checkWrongCredNotification() {
         String actualText = getText(wrongCredNotification);
-
-        Assertions.assertTrue(actualText.contains("Wrong"));
+        Assertions.assertEquals("Wrong username/password", actualText);
+        return this;
     }
 
     @Step("Ошибка о пустом поле логина")
@@ -66,15 +61,15 @@ public class LoginPage extends BasePage {
     }
 
     @Step("Кнопка 'login' отображается на странице")
-    public void isLoginButtonVisible() {
-        Assertions.assertTrue(loginButton.isDisplayed(),
-                "Пользователь должен быть перенаправлен на страницу авторизации"
-        );
+    public LoginPage isLoginButtonVisible() {
+        Assertions.assertTrue(loginButton.isDisplayed(), "Пользователь должен быть перенаправлен на страницу авторизации");
+        return this;
     }
 
     @Step("Проверка текста ошибки")
-    public void checkUsernameEmptyNotification() {
+    public LoginPage checkUsernameEmptyNotification() {
         String actualText = getErrorTextFromUsernameEmptyNotification();
         Assertions.assertTrue(actualText.contains("Username can not be empty"));
+        return this;
     }
 }

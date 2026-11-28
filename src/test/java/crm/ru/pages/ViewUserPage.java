@@ -16,8 +16,9 @@ public class ViewUserPage extends BasePage {
     }
 
     @Step("Сравнить поля userName")
-    public void checkUserName() {
+    public ViewUserPage checkUserName(String expectedName) {
         String actualName = getUserName();
-        Assertions.assertEquals("admin", actualName, "User Name не равен ожидаемому");
+        Assertions.assertEquals(expectedName, actualName, "User Name не равен ожидаемому");
+        return this;
     }
 }

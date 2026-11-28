@@ -7,36 +7,21 @@ import io.qameta.allure.Description;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 
-import java.io.File;
 import java.io.IOException;
-
-import static com.codeborne.selenide.Condition.visible;
-import static com.codeborne.selenide.Selenide.$;
 
 public class DownloadTest extends BaseTest {
 
     @Test
     @Description("Скачивание pdf.файла")
     public void test() throws IOException {
-        new LoginPage()
+        PDF pdf = new LoginPage()
                 .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminLogin())
                 .clickAccountButton()
                 .clickAccountNameButton()
                 .clickDropDownMenu()
                 .clickPrintButton()
+                .downloadPdfFile();
 
-
-        ;
-
-
-
-        File file = $("a.link[title='Account']").shouldBe(visible).download();
-        PDF pdf = new PDF(file);
-        String text = pdf.text;
-
-
-        Assertions.assertTrue(text.contains("TestName"));
-
-        int i = 0;
+        Assertions.assertTrue(pdf.text.contains("TestName"));
     }
 }

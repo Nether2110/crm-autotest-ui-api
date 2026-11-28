@@ -36,9 +36,7 @@ public class AllureUtils {
                 .manage()
                 .getCookies();
 
-        Pattern sensitivePattern = Pattern.compile(
-                "(?i).*(token|auth|secret|password|session|jwt|key|credential).*"
-        );
+        Pattern sensitivePattern = Pattern.compile("(?i).*(token|auth|secret|password|session|jwt|key|credential).*");
 
         return cookies.stream()
                 .map(cookie -> {
@@ -48,13 +46,7 @@ public class AllureUtils {
                             ? "***MASKED***"
                             : cookie.getValue();
 
-                    return String.format(
-                            "Name: %s%nValue: %s%nDomain: %s%nPath: %s%n",
-                            cookie.getName(),
-                            value,
-                            cookie.getDomain(),
-                            cookie.getPath()
-                    );
+                    return String.format("Name: %s%nValue: %s%nDomain: %s%nPath: %s%n", cookie.getName(), value, cookie.getDomain(), cookie.getPath());
                 })
                 .collect(Collectors.joining("\n"));
     }
@@ -62,15 +54,6 @@ public class AllureUtils {
     @Attachment(value = "Local Storage", type = "application/json")
     public static String attachLocalStorage() {
         return (String) ((JavascriptExecutor) getDriver())
-                .executeScript(
-                        "return JSON.stringify(window.localStorage, null, 2);"
-                );
-    }
-
-    public static void attachAll() {
-        attachScreenshot();
-        attachPageSource();
-        attachCookies();
-        attachLocalStorage();
+                .executeScript("return JSON.stringify(window.localStorage, null, 2);");
     }
 }

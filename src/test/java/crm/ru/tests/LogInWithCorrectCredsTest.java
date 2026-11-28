@@ -16,6 +16,6 @@ public class LogInWithCorrectCredsTest extends BaseTest {
                 .clickLoginButton()
                 .clickOpenHeaderDropDown()
                 .clickUserView()
-                .checkUserName();
+                .checkUserName("admin");
     }
 }
