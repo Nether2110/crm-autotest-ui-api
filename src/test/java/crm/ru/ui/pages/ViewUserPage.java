@@ -1,4 +1,4 @@
-package crm.ru.pages;
+package crm.ru.ui.pages;
 
 import com.codeborne.selenide.SelenideElement;
 import io.qameta.allure.Step;

@@ -1,4 +1,4 @@
-package crm.ru.pages;
+package crm.ru.ui.pages;
 
 import com.codeborne.pdftest.PDF;
 import com.codeborne.selenide.Condition;

@@ -1,8 +1,8 @@
-package crm.ru.tests;
+package crm.ru.ui.tests;
 
 import com.codeborne.selenide.Selenide;
 import configs.ConfigsProvider;
-import crm.ru.pages.LoginPage;
+import crm.ru.ui.pages.LoginPage;
 import org.junit.jupiter.api.Test;
 
 public class LogOutButtonTest extends BaseTest {

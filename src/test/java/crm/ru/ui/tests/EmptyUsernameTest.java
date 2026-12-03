@@ -1,7 +1,7 @@
-package crm.ru.tests;
+package crm.ru.ui.tests;
 
 import com.codeborne.selenide.Selenide;
-import crm.ru.pages.LoginPage;
+import crm.ru.ui.pages.LoginPage;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Test;
 

@@ -1,4 +1,4 @@
-package crm.ru.tests;
+package crm.ru.ui.tests;
 
 import com.codeborne.selenide.WebDriverRunner;
 import configs.driver.DriverConfiguration;
