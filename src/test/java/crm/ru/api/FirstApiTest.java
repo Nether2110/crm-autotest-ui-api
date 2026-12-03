@@ -1,17 +1,24 @@
 package crm.ru.api;
 
+import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
 import org.hamcrest.Matchers;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 
 public class FirstApiTest {
 
+    @BeforeEach
+    public void setup() {
+        RestAssured.baseURI = "https://fakestoreapi.com";
+    }
+
     @Test
     public void test() {
         given()
-                .get("https://fakestoreapi.com/users")
+                .get("/users")
                 .then()
                 .log().body()
                 .statusCode(200)
@@ -23,7 +30,7 @@ public class FirstApiTest {
         int id = 3;
         given()
                 .pathParams("userID", id)
-                .get("https://fakestoreapi.com/users/{userID}")
+                .get("users/{userID}")
                 .then()
                 .log().body()
                 .statusCode(200)
@@ -44,7 +51,7 @@ public class FirstApiTest {
         given()
                 .contentType(ContentType.JSON)
                 .body(body)
-                .post("https://fakestoreapi.com/users")
+                .post("/users")
                 .then()
                 .statusCode(201)
                 .log().body()
