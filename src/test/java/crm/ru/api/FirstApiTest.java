@@ -13,6 +13,7 @@ public class FirstApiTest {
     @BeforeEach
     public void setup() {
         RestAssured.baseURI = "https://fakestoreapi.com";
+        RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
     }
 
     @Test
@@ -20,7 +21,6 @@ public class FirstApiTest {
         given()
                 .get("/users")
                 .then()
-                .log().body()
                 .statusCode(200)
                 .body("", Matchers.hasSize(10));
     }
@@ -32,7 +32,6 @@ public class FirstApiTest {
                 .pathParams("userID", id)
                 .get("users/{userID}")
                 .then()
-                .log().body()
                 .statusCode(200)
                 .body("id", Matchers.equalTo(id))
                 .body("address.zipcode", Matchers.matchesPattern("\\d{5}-\\d{4}"));
@@ -54,7 +53,6 @@ public class FirstApiTest {
                 .post("/users")
                 .then()
                 .statusCode(201)
-                .log().body()
                 .body("id", Matchers.notNullValue())
                 .body("id", Matchers.not(Matchers.empty()))
 
