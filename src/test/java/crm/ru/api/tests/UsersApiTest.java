@@ -1,4 +1,4 @@
-package crm.ru.api;
+package crm.ru.api.tests;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
@@ -8,7 +8,7 @@ import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 
-public class FirstApiTest {
+public class UsersApiTest {
 
     @BeforeEach
     public void setup() {

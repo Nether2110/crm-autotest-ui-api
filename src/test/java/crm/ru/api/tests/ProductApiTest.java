@@ -1,4 +1,4 @@
-package crm.ru.api;
+package crm.ru.api.tests;
 
 import io.restassured.RestAssured;
 import io.restassured.http.ContentType;
