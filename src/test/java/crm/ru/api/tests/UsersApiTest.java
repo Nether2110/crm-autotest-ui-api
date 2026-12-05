@@ -39,7 +39,6 @@ public class UsersApiTest {
 
     @Test
     public void test3() {
-
         String body = """
                 {
                   "username": "john_doe",
@@ -54,10 +53,6 @@ public class UsersApiTest {
                 .then()
                 .statusCode(201)
                 .body("id", Matchers.notNullValue())
-                .body("id", Matchers.not(Matchers.empty()))
-
-        ;
+                .body("id", Matchers.not(Matchers.empty()));
     }
 }
-
-

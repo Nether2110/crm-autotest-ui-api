@@ -6,12 +6,11 @@ import org.hamcrest.Matchers;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import java.util.List;
-
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.notNullValue;
 
 public class ProductApiTest {
+
     @BeforeEach
     public void setup() {
         RestAssured.baseURI = "https://fakestoreapi.com";
@@ -23,9 +22,7 @@ public class ProductApiTest {
         given()
                 .get("/products")
                 .then()
-                .statusCode(200)
-                .body("", Matchers.not(Matchers.empty()))
-                .body("", Matchers.instanceOf(List.class))
+                .statusCode(200).body("", Matchers.hasSize(20))
                 .body("id", Matchers.everyItem(notNullValue()))
                 .body("title", Matchers.everyItem(notNullValue()))
                 .body("price", Matchers.everyItem(notNullValue()))
@@ -63,8 +60,7 @@ public class ProductApiTest {
                 .then()
                 .statusCode(200)
                 .body("id", Matchers.equalTo(id))
-                .body("title", Matchers.not(Matchers.isEmptyOrNullString()))
-                .body("price", Matchers.greaterThan(0f));
+                .body("title", Matchers.not(Matchers.isEmptyOrNullString())).body("price", Matchers.greaterThan(0.0f));
     }
 
     @Test
@@ -100,7 +96,6 @@ public class ProductApiTest {
     @Test
     public void deleteProduct() {
         int id = 7;
-
         given()
                 .pathParam("id", id)
                 .delete("/products/{id}")
