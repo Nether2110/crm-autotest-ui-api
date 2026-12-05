@@ -1,8 +1,8 @@
-package crm.ru.tests;
+package crm.ru.ui.tests;
 
 import com.codeborne.pdftest.PDF;
 import configs.ConfigsProvider;
-import crm.ru.pages.LoginPage;
+import crm.ru.ui.pages.LoginPage;
 import io.qameta.allure.Description;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
