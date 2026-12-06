@@ -1,25 +1,21 @@
 package crm.ru.api.tests;
 
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
+import crm.ru.api.spec.Specifications;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
 import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.notNullValue;
 
-public class ProductApiTest {
-
-    @BeforeEach
-    public void setup() {
-        RestAssured.baseURI = "https://fakestoreapi.com";
-        RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
-    }
+public class ProductApiTest extends BaseApiTest {
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void getAllProducts() {
         given()
+                .spec(Specifications.baseSpec())
                 .get("/products")
                 .then()
                 .statusCode(200).body("", Matchers.hasSize(20))
@@ -32,6 +28,8 @@ public class ProductApiTest {
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void addNewProduct() {
         String body = """
                 {
@@ -40,21 +38,24 @@ public class ProductApiTest {
                 }
                 """;
         given()
-                .contentType(ContentType.JSON)
+                .spec(Specifications.baseSpec())
                 .body(body)
                 .post("/products")
                 .then()
                 .statusCode(201)
                 .body("id", Matchers.notNullValue())
                 .body("title", Matchers.equalTo("New Product"))
-                .body("price", Matchers.equalTo(29.99));
+                .body("price", Matchers.equalTo(29.99f));
         ;
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void getSingleProduct() {
         int id = 1;
         given()
+                .spec(Specifications.baseSpec())
                 .pathParam("id", id)
                 .get("/products/{id}")
                 .then()
@@ -64,6 +65,8 @@ public class ProductApiTest {
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void updateProduct() {
         int id = 7;
 
@@ -78,7 +81,7 @@ public class ProductApiTest {
                 """;
 
         given()
-                .contentType(ContentType.JSON)
+                .spec(Specifications.baseSpec())
                 .pathParam("id", id)
                 .body(body)
                 .put("/products/{id}")
@@ -94,9 +97,12 @@ public class ProductApiTest {
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void deleteProduct() {
         int id = 7;
         given()
+                .spec(Specifications.baseSpec())
                 .pathParam("id", id)
                 .delete("/products/{id}")
                 .then()
