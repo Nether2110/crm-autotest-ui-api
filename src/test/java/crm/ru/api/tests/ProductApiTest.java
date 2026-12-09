@@ -1,27 +1,20 @@
 package crm.ru.api.tests;
 
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
+import crm.ru.api.controllers.ProductController;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import static io.restassured.RestAssured.given;
 import static org.hamcrest.Matchers.notNullValue;
 
-public class ProductApiTest {
+public class ProductApiTest extends BaseApiTest {
 
-    @BeforeEach
-    public void setup() {
-        RestAssured.baseURI = "https://fakestoreapi.com";
-        RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
-    }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void getAllProducts() {
-        given()
-                .get("/products")
-                .then()
+        ProductController.getAllProducts()
                 .statusCode(200).body("", Matchers.hasSize(20))
                 .body("id", Matchers.everyItem(notNullValue()))
                 .body("title", Matchers.everyItem(notNullValue()))
@@ -32,6 +25,8 @@ public class ProductApiTest {
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void addNewProduct() {
         String body = """
                 {
@@ -39,31 +34,27 @@ public class ProductApiTest {
                     "price": 29.99
                 }
                 """;
-        given()
-                .contentType(ContentType.JSON)
-                .body(body)
-                .post("/products")
-                .then()
+        ProductController.postNewProduct(body)
                 .statusCode(201)
                 .body("id", Matchers.notNullValue())
                 .body("title", Matchers.equalTo("New Product"))
-                .body("price", Matchers.equalTo(29.99));
-        ;
+                .body("price", Matchers.equalTo(29.99f));
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void getSingleProduct() {
         int id = 1;
-        given()
-                .pathParam("id", id)
-                .get("/products/{id}")
-                .then()
+        ProductController.getSingleProduct(id)
                 .statusCode(200)
                 .body("id", Matchers.equalTo(id))
                 .body("title", Matchers.not(Matchers.isEmptyOrNullString())).body("price", Matchers.greaterThan(0.0f));
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void updateProduct() {
         int id = 7;
 
@@ -77,12 +68,7 @@ public class ProductApiTest {
                 }
                 """;
 
-        given()
-                .contentType(ContentType.JSON)
-                .pathParam("id", id)
-                .body(body)
-                .put("/products/{id}")
-                .then()
+        ProductController.putUpdateProduct(body, id)
                 .statusCode(200)
                 .body("id", Matchers.equalTo(id))
                 .body("title", Matchers.equalTo("sapog"))
@@ -94,12 +80,11 @@ public class ProductApiTest {
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void deleteProduct() {
         int id = 7;
-        given()
-                .pathParam("id", id)
-                .delete("/products/{id}")
-                .then()
+        ProductController.deleteProduct(id)
                 .statusCode(200);
     }
 }

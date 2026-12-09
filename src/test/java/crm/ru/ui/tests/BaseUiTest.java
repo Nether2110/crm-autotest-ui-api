@@ -8,7 +8,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import utils.allure.AllureListener;
 
 @ExtendWith({AllureListener.class})
-public abstract class BaseTest {
+public abstract class BaseUiTest {
 
     @BeforeAll
     public static void setup() {

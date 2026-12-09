@@ -1,43 +1,36 @@
 package crm.ru.api.tests;
 
-import io.restassured.RestAssured;
-import io.restassured.http.ContentType;
+import crm.ru.api.controllers.UserController;
 import org.hamcrest.Matchers;
-import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
 
-import static io.restassured.RestAssured.given;
+public class UsersApiTest extends BaseApiTest {
 
-public class UsersApiTest {
-
-    @BeforeEach
-    public void setup() {
-        RestAssured.baseURI = "https://fakestoreapi.com";
-        RestAssured.enableLoggingOfRequestAndResponseIfValidationFails();
-    }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void test() {
-        given()
-                .get("/users")
-                .then()
+        UserController.getUsers()
                 .statusCode(200)
                 .body("", Matchers.hasSize(10));
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void test2() {
         int id = 3;
-        given()
-                .pathParams("userID", id)
-                .get("users/{userID}")
-                .then()
+        UserController.getUserById(id)
                 .statusCode(200)
                 .body("id", Matchers.equalTo(id))
                 .body("address.zipcode", Matchers.matchesPattern("\\d{5}-\\d{4}"));
     }
 
     @Test
+    @Tag("API")
+    @Tag("Regress")
     public void test3() {
         String body = """
                 {
@@ -46,11 +39,7 @@ public class UsersApiTest {
                   "password": "pass123"
                 }
                 """;
-        given()
-                .contentType(ContentType.JSON)
-                .body(body)
-                .post("/users")
-                .then()
+        UserController.postUser(body)
                 .statusCode(201)
                 .body("id", Matchers.notNullValue())
                 .body("id", Matchers.not(Matchers.empty()));
