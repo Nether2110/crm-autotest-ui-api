@@ -1,5 +1,6 @@
 package crm.ru.api.controllers;
 
+import crm.ru.api.models.Product;
 import crm.ru.api.spec.Specifications;
 import io.restassured.response.ValidatableResponse;
 
@@ -14,10 +15,10 @@ public class ProductController {
                 .then();
     }
 
-    public static ValidatableResponse postNewProduct(String body) {
+    public static ValidatableResponse postNewProduct(Product product) {
         return given()
                 .spec(Specifications.baseSpec())
-                .body(body)
+                .body(product)
                 .post("/products")
                 .then();
     }
@@ -30,11 +31,11 @@ public class ProductController {
                 .then();
     }
 
-    public static ValidatableResponse putUpdateProduct(String body, int id) {
+    public static ValidatableResponse putUpdateProduct(Product product, int id) {
         return given()
                 .spec(Specifications.baseSpec())
                 .pathParam("id", id)
-                .body(body)
+                .body(product)
                 .put("/products/{id}")
                 .then();
     }

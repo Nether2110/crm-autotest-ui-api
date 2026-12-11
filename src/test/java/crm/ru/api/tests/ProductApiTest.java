@@ -1,9 +1,11 @@
 package crm.ru.api.tests;
 
 import crm.ru.api.controllers.ProductController;
+import crm.ru.api.models.Product;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
+import utils.TestDataGenerator;
 
 import static org.hamcrest.Matchers.notNullValue;
 
@@ -28,17 +30,13 @@ public class ProductApiTest extends BaseApiTest {
     @Tag("API")
     @Tag("Regress")
     public void addNewProduct() {
-        String body = """
-                {
-                    "title": "New Product",
-                    "price": 29.99
-                }
-                """;
-        ProductController.postNewProduct(body)
+        Product product = TestDataGenerator.generateProduct();
+
+        ProductController.postNewProduct(product)
                 .statusCode(201)
                 .body("id", Matchers.notNullValue())
-                .body("title", Matchers.equalTo("New Product"))
-                .body("price", Matchers.equalTo(29.99f));
+                .body("title", Matchers.equalTo(product.getTitle()))
+                .body("price", Matchers.equalTo(product.getPrice()));
     }
 
     @Test
@@ -58,25 +56,16 @@ public class ProductApiTest extends BaseApiTest {
     public void updateProduct() {
         int id = 7;
 
-        String body = """
-                {
-                    "title": "sapog",
-                    "price": 69.69,
-                    "description": "Updated description",
-                    "image": "https://example.com/image.png",
-                    "category": "botinki"
-                }
-                """;
+        Product product = TestDataGenerator.generateProduct();
 
-        ProductController.putUpdateProduct(body, id)
+        ProductController.putUpdateProduct(product, id)
                 .statusCode(200)
                 .body("id", Matchers.equalTo(id))
-                .body("title", Matchers.equalTo("sapog"))
-                .body("price", Matchers.equalTo(69.69f))
-                .body("description", Matchers.equalTo("Updated description"))
-                .body("image", Matchers.equalTo("https://example.com/image.png"))
-                .body("category", Matchers.equalTo("botinki"));
-        ;
+                .body("title", Matchers.equalTo(product.getTitle()))
+                .body("price", Matchers.equalTo(product.getPrice()))
+                .body("description", Matchers.equalTo(product.getDescription()))
+                .body("image", Matchers.equalTo(product.getImage()))
+                .body("category", Matchers.equalTo(product.getCategory()));
     }
 
     @Test
