@@ -1,5 +1,4 @@
-package utils.allure;
-
+package crm.ru.utils.allure;
 
 import com.codeborne.selenide.WebDriverRunner;
 import io.qameta.allure.Attachment;

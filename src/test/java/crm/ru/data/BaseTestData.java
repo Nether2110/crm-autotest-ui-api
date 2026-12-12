@@ -1,10 +1,11 @@
-package utils;
+package crm.ru.data;
 
 import net.datafaker.Faker;
 
 import java.util.UUID;
 
-public class RandomUtils {
+public abstract class BaseTestData {
+
     private static final Faker FAKER = new Faker();
 
     public static String getRandomLastName() {

@@ -1,7 +1,7 @@
 package crm.ru.ui.tests;
 
 import com.codeborne.selenide.Selenide;
-import configs.ConfigsProvider;
+import crm.ru.configs.ConfigsProvider;
 import crm.ru.ui.pages.LoginPage;
 import jdk.jfr.Description;
 import org.junit.jupiter.api.Tag;

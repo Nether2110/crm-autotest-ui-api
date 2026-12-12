@@ -1,4 +1,4 @@
-package docs;
+package crm.ru.docs;
 
 import io.qameta.allure.*;
 import org.junit.jupiter.api.*;

@@ -1,4 +1,4 @@
-package configs;
+package crm.ru.configs;
 
 import org.aeonbits.owner.ConfigFactory;
 

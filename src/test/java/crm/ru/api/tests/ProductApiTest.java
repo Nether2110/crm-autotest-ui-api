@@ -2,22 +2,22 @@ package crm.ru.api.tests;
 
 import crm.ru.api.controllers.ProductController;
 import crm.ru.api.models.Product;
+import crm.ru.data.product.ProductDataGenerator;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
-import utils.TestDataGenerator;
 
 import static org.hamcrest.Matchers.notNullValue;
 
 public class ProductApiTest extends BaseApiTest {
-
 
     @Test
     @Tag("API")
     @Tag("Regress")
     public void getAllProducts() {
         ProductController.getAllProducts()
-                .statusCode(200).body("", Matchers.hasSize(20))
+                .statusCode(200)
+                .body("", Matchers.hasSize(20))
                 .body("id", Matchers.everyItem(notNullValue()))
                 .body("title", Matchers.everyItem(notNullValue()))
                 .body("price", Matchers.everyItem(notNullValue()))
@@ -30,7 +30,7 @@ public class ProductApiTest extends BaseApiTest {
     @Tag("API")
     @Tag("Regress")
     public void addNewProduct() {
-        Product product = TestDataGenerator.generateProduct();
+        Product product = ProductDataGenerator.generateProduct();
 
         ProductController.postNewProduct(product)
                 .statusCode(201)
@@ -43,20 +43,22 @@ public class ProductApiTest extends BaseApiTest {
     @Tag("API")
     @Tag("Regress")
     public void getSingleProduct() {
-        int id = 1;
+        final int id = 1;
+
         ProductController.getSingleProduct(id)
                 .statusCode(200)
                 .body("id", Matchers.equalTo(id))
-                .body("title", Matchers.not(Matchers.isEmptyOrNullString())).body("price", Matchers.greaterThan(0.0f));
+                .body("title", Matchers.not(Matchers.isEmptyOrNullString()))
+                .body("price", Matchers.greaterThan(0.0f));
     }
 
     @Test
     @Tag("API")
     @Tag("Regress")
     public void updateProduct() {
-        int id = 7;
+        final int id = 7;
 
-        Product product = TestDataGenerator.generateProduct();
+        Product product = ProductDataGenerator.generateProduct();
 
         ProductController.putUpdateProduct(product, id)
                 .statusCode(200)
@@ -72,7 +74,8 @@ public class ProductApiTest extends BaseApiTest {
     @Tag("API")
     @Tag("Regress")
     public void deleteProduct() {
-        int id = 7;
+        final int id = 7;
+
         ProductController.deleteProduct(id)
                 .statusCode(200);
     }

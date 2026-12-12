@@ -1,11 +1,11 @@
 package crm.ru.ui.tests;
 
 import com.codeborne.selenide.WebDriverRunner;
-import configs.driver.DriverConfiguration;
+import crm.ru.configs.driver.DriverConfiguration;
+import crm.ru.utils.allure.AllureListener;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.extension.ExtendWith;
-import utils.allure.AllureListener;
 
 @ExtendWith({AllureListener.class})
 public abstract class BaseUiTest {

@@ -1,9 +1,9 @@
-package configs.driver;
+package crm.ru.configs.driver;
 
 import com.codeborne.selenide.Configuration;
 import com.codeborne.selenide.FileDownloadMode;
 import com.codeborne.selenide.Selenide;
-import configs.ConfigsProvider;
+import crm.ru.configs.ConfigsProvider;
 
 public class DriverConfiguration {
 

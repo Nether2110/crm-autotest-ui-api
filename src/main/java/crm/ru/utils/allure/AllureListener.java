@@ -1,4 +1,4 @@
-package utils.allure;
+package crm.ru.utils.allure;
 
 import com.codeborne.selenide.WebDriverRunner;
 import org.junit.jupiter.api.extension.ExtensionContext;

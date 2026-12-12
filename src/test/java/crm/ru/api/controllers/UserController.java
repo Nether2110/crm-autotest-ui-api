@@ -7,7 +7,6 @@ import static io.restassured.RestAssured.given;
 
 public class UserController {
 
-
     public static ValidatableResponse getUsers() {
         return given()
                 .spec(Specifications.baseSpec())
