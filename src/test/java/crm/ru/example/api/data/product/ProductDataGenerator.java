@@ -1,8 +1,8 @@
-package crm.ru.data.product;
+package crm.ru.example.api.data.product;
 
 
-import crm.ru.api.models.Product;
-import crm.ru.data.BaseTestData;
+import crm.ru.example.api.data.BaseTestData;
+import crm.ru.example.api.models.Product;
 
 public class ProductDataGenerator extends BaseTestData {
 

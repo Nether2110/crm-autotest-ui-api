@@ -1,7 +1,7 @@
-package crm.ru.api.controllers;
+package crm.ru.example.api.controllers;
 
-import crm.ru.api.models.Product;
-import crm.ru.api.spec.Specifications;
+import crm.ru.example.api.models.Product;
+import crm.ru.example.api.spec.Specifications;
 import io.restassured.response.ValidatableResponse;
 
 import static io.restassured.RestAssured.given;

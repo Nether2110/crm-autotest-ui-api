@@ -18,7 +18,7 @@ public class DownloadTest extends BaseUiTest {
     @Description("Скачивание pdf.файла")
     public void test() throws IOException {
         PDF pdf = new LoginPage()
-                .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminLogin())
+                .logIn(ConfigsProvider.ACCOUNT_CONFIG.adminLogin(), ConfigsProvider.ACCOUNT_CONFIG.adminPassword())
                 .clickAccountButton()
                 .clickAccountNameButton()
                 .clickDropDownMenu()

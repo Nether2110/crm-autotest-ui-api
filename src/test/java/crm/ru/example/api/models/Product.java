@@ -1,4 +1,4 @@
-package crm.ru.api.models;
+package crm.ru.example.api.models;
 
 import lombok.AllArgsConstructor;
 import lombok.Builder;

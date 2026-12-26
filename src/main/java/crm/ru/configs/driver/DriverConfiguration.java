@@ -8,7 +8,7 @@ import crm.ru.configs.ConfigsProvider;
 public class DriverConfiguration {
 
     public static void setup() {
-        Configuration.baseUrl = ConfigsProvider.TEST_CONFIG.baseUrl();
+        Configuration.baseUrl = ConfigsProvider.TEST_CONFIG.baseUrlUi();
         Configuration.timeout = ConfigsProvider.TEST_CONFIG.timeout();
         Configuration.pageLoadTimeout = ConfigsProvider.TEST_CONFIG.pageLoadTimeout();
         Configuration.browserSize = ConfigsProvider.TEST_CONFIG.browserSize();

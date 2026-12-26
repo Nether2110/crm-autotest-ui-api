@@ -1,8 +1,8 @@
-package crm.ru.api.tests;
+package crm.ru.example.api.tests;
 
-import crm.ru.api.controllers.ProductController;
-import crm.ru.api.models.Product;
-import crm.ru.data.product.ProductDataGenerator;
+import crm.ru.example.api.controllers.ProductController;
+import crm.ru.example.api.data.product.ProductDataGenerator;
+import crm.ru.example.api.models.Product;
 import org.hamcrest.Matchers;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
