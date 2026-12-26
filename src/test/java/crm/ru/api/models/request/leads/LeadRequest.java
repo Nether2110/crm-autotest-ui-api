@@ -5,13 +5,14 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
 
 @Data
 @Builder
-@AllArgsConstructor
 @NoArgsConstructor
+@AllArgsConstructor
 public class LeadRequest {
 
     private String status;
@@ -41,7 +42,7 @@ public class LeadRequest {
     private String addressCountry;
 
     private String source;
-    private Double opportunityAmount;
+    private BigDecimal opportunityAmount;
     private String opportunityAmountCurrency;
 
     private String campaignName;
@@ -54,5 +55,5 @@ public class LeadRequest {
     private String assignedUserId;
 
     private List<String> teamsIds;
-    private Map<String, Object> teamsNames;
+    private Map<String, String> teamsNames;
 }

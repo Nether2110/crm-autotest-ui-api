@@ -25,7 +25,6 @@ public class CreateLeadTest extends BaseUiTest {
 
     @Test
     public void createLeadTest() {
-
         LeadRequest lead = LeadDataGenerator.generateLead();
 
         Response response = LeadController.createLead(lead)
